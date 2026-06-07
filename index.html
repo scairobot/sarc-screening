@@ -162,7 +162,12 @@
   }
 
   /* ── Options ── */
-  .opt-list { display: flex; flex-direction: column; gap: 10px; }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    role: radiogroup;
+  }
 
   .opt {
     display: flex;
@@ -176,6 +181,11 @@
     transition: border-color 0.15s, background 0.15s, transform 0.1s;
     -webkit-tap-highlight-color: transparent;
     user-select: none;
+  }
+
+  .opt:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
   }
 
   .opt:active { transform: scale(0.98); }
@@ -253,6 +263,11 @@
     user-select: none;
   }
 
+  .gender-card:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
   .gender-card:active { transform: scale(0.97); }
 
   .gender-card.sel {
@@ -273,6 +288,57 @@
   }
 
   .gender-card.sel .g-label { color: var(--teal-dk); }
+
+  /* ── Age input ── */
+  .age-section { margin-top: 24px; }
+
+  .age-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .age-hint {
+    font-size: 13px;
+    color: var(--text-3);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .age-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .age-btn {
+    padding: 12px 8px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+    cursor: pointer;
+    text-align: center;
+    font-family: var(--font);
+    transition: border-color 0.15s, background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .age-btn:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .age-btn.sel {
+    border-color: var(--teal);
+    background: var(--teal-lt);
+    color: var(--teal-dk);
+    font-weight: 700;
+  }
 
   /* ── Calf section ── */
   .calf-guide {
@@ -391,6 +457,12 @@
     flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
     transition: background 0.1s, transform 0.1s;
+    font-family: var(--font);
+  }
+
+  .btn-back:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
   }
 
   .btn-back:active { transform: scale(0.95); background: var(--gray-100); }
@@ -413,6 +485,11 @@
     -webkit-tap-highlight-color: transparent;
     transition: opacity 0.15s, transform 0.1s;
     letter-spacing: -0.01em;
+  }
+
+  .btn-next:focus-visible {
+    outline: 3px solid var(--teal-dk);
+    outline-offset: 2px;
   }
 
   .btn-next:disabled { opacity: 0.3; cursor: default; }
@@ -674,6 +751,83 @@
     font-weight: 700;
   }
 
+  /* ── Clinic link ── */
+  .clinic-card {
+    background: var(--teal-lt);
+    border: 1px solid var(--teal);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .clinic-card:focus-visible {
+    outline: 3px solid var(--teal-dk);
+    outline-offset: 2px;
+  }
+
+  .clinic-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--teal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .clinic-info { flex: 1; }
+
+  .clinic-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--teal-dk);
+    margin-bottom: 2px;
+  }
+
+  .clinic-url {
+    font-size: 12px;
+    color: var(--teal-mid);
+  }
+
+  .clinic-arrow {
+    font-size: 18px;
+    color: var(--teal-mid);
+  }
+
+  /* ── PDF button ── */
+  .btn-pdf {
+    width: 100%;
+    padding: 15px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--teal);
+    background: transparent;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-dk);
+    font-family: var(--font);
+    cursor: pointer;
+    margin-bottom: 10px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-pdf:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .btn-pdf:active { background: var(--teal-lt); }
+
   .btn-reset {
     width: 100%;
     padding: 15px;
@@ -690,6 +844,11 @@
     transition: background 0.1s;
   }
 
+  .btn-reset:focus-visible {
+    outline: 3px solid var(--gray-500);
+    outline-offset: 2px;
+  }
+
   .btn-reset:active { background: var(--gray-100); }
 
   .disclaimer {
@@ -700,17 +859,37 @@
     padding: 0 8px 16px;
   }
 
-  /* ── SVG icons inline ── */
-  .icon { display: inline-block; vertical-align: middle; }
+  /* ── Print / PDF styles ── */
+  @media print {
+    body { background: #fff; }
+    #app { max-width: 100%; min-height: auto; }
+    .nav-bar, .btn-pdf, .btn-reset { display: none !important; }
+    .content { padding: 16px; }
+    .header { position: static; }
+    .result-hero, .score-box, .tips-card, .detail-card, .clinic-card {
+      break-inside: avoid;
+    }
+    .print-header {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--teal);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+    .print-date { font-size: 12px; color: var(--text-3); }
+  }
+
+  .print-header { display: none; }
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app" role="main"></div>
 
 <script>
 const STEPS = [
   { type: 'intro' },
-  { type: 'gender' },
+  { type: 'profile' },  // gender + age combined
   { id: 'strength', num: '1', text: '搬重物的力氣', hint: '拿起或提著約 4.5 公斤的東西（大約一大袋米），您感覺怎麼樣？', opts: ['完全沒有困難','有些困難','非常困難，或做不到'] },
   { id: 'walk',     num: '2', text: '走過一個房間', hint: '自己走過一個房間（約 15 公尺），您感覺怎麼樣？', opts: ['完全沒有困難','有些困難','非常困難、需要幫助，或做不到'] },
   { id: 'chair',    num: '3', text: '從椅子站起來', hint: '不扶任何東西，從椅子或床上站起來，您感覺怎麼樣？', opts: ['完全沒有困難','有些困難','非常困難、需要幫助，或做不到'] },
@@ -719,11 +898,11 @@ const STEPS = [
   { type: 'calf' }
 ];
 
-let cur = 0, ans = {}, gender = null, calfVal = '';
+const AGE_GROUPS = ['60歲以下','60–64 歲','65–69 歲','70–74 歲','75–79 歲','80 歲以上'];
+
+let cur = 0, ans = {}, gender = null, ageGroup = null, calfVal = '';
 
 function totalQ() { return 5; }
-function doneQ()  { return ['strength','walk','chair','stairs','falls'].filter(k => ans[k] !== undefined).length; }
-
 function progress() {
   const steps = STEPS.length - 1;
   return Math.round((cur / steps) * 100);
@@ -731,49 +910,49 @@ function progress() {
 
 function stepLabel() {
   const s = STEPS[cur];
-  if (s.type === 'intro')  return '說明';
-  if (s.type === 'gender') return '基本資料';
-  if (s.type === 'calf')   return '加測項目';
+  if (s.type === 'intro')    return '說明';
+  if (s.type === 'profile')  return '基本資料';
+  if (s.type === 'calf')     return '加測項目';
   return `問題 ${s.num} / 5`;
 }
 
 function render() {
   const s = STEPS[cur];
-  const content = document.getElementById('app');
+  const app = document.getElementById('app');
 
   let headerHTML = `
-    <div class="header">
+    <div class="header" role="banner">
       <div class="header-top">
         <div class="app-title">肌少症自我篩檢</div>
-        <div class="step-badge">${stepLabel()}</div>
+        <div class="step-badge" aria-label="目前步驟：${stepLabel()}">${stepLabel()}</div>
       </div>
-      <div class="progress-track">
+      <div class="progress-track" role="progressbar" aria-valuenow="${progress()}" aria-valuemin="0" aria-valuemax="100" aria-label="填寫進度 ${progress()}%">
         <div class="progress-fill" style="width:${progress()}%"></div>
       </div>
     </div>`;
 
-  let bodyHTML = '';
-  let navHTML  = '';
+  let bodyHTML = '', navHTML = '';
 
   if (s.type === 'intro') {
     headerHTML = '';
     bodyHTML = renderIntro();
     navHTML = `
       <div class="nav-bar">
-        <button class="btn-next" onclick="next()" style="font-size:17px;">開始篩檢 →</button>
+        <button class="btn-next" onclick="next()" style="font-size:17px;" aria-label="開始篩檢">開始篩檢 →</button>
       </div>`;
-  } else if (s.type === 'gender') {
-    bodyHTML = renderGender();
+  } else if (s.type === 'profile') {
+    bodyHTML = renderProfile();
+    const ready = gender && ageGroup;
     navHTML = `
       <div class="nav-bar">
-        <button class="btn-back" onclick="prev()" aria-label="返回">←</button>
-        <button class="btn-next" onclick="next()" ${!gender ? 'disabled' : ''}>繼續 →</button>
+        <button class="btn-back" onclick="prev()" aria-label="返回上一步">←</button>
+        <button class="btn-next" onclick="next()" ${!ready ? 'disabled aria-disabled="true"' : ''}>繼續 →</button>
       </div>`;
   } else if (s.type === 'calf') {
     bodyHTML = renderCalf();
     navHTML = `
       <div class="nav-bar">
-        <button class="btn-back" onclick="prev()" aria-label="返回">←</button>
+        <button class="btn-back" onclick="prev()" aria-label="返回上一步">←</button>
         <button class="btn-next" onclick="showResult()">查看結果 ✓</button>
       </div>`;
   } else {
@@ -781,12 +960,12 @@ function render() {
     const sel = ans[s.id];
     navHTML = `
       <div class="nav-bar">
-        <button class="btn-back" onclick="prev()" aria-label="返回">←</button>
-        <button class="btn-next" onclick="next()" ${sel === undefined ? 'disabled' : ''}>繼續 →</button>
+        <button class="btn-back" onclick="prev()" aria-label="返回上一步">←</button>
+        <button class="btn-next" onclick="next()" ${sel === undefined ? 'disabled aria-disabled="true"' : ''}>繼續 →</button>
       </div>`;
   }
 
-  content.innerHTML = headerHTML + `<div class="content">${bodyHTML}</div>` + navHTML;
+  app.innerHTML = headerHTML + `<div class="content">${bodyHTML}</div>` + navHTML;
 
   if (s.type === 'calf') {
     document.getElementById('calfInput').addEventListener('input', function() {
@@ -799,58 +978,92 @@ function render() {
 
 function renderIntro() {
   return `
-    <div class="intro-hero">
+    <div class="intro-hero" role="region" aria-label="問卷說明">
       <h1>肌少症<br>自我篩檢問卷</h1>
       <p>根據 SARC-F 及 SARC-CalF 國際標準，幫助您初步了解是否有肌少症風險。</p>
-      <div class="intro-badges">
+      <div class="intro-badges" aria-label="適用標準">
         <span class="intro-badge">SARC-F</span>
         <span class="intro-badge">SARC-CalF</span>
         <span class="intro-badge">AWGS 2025</span>
       </div>
     </div>
-    <div class="intro-meta">
-      <div class="meta-box"><div class="meta-num">7</div><div class="meta-lbl">道題目</div></div>
-      <div class="meta-box"><div class="meta-num">3</div><div class="meta-lbl">分鐘完成</div></div>
-      <div class="meta-box"><div class="meta-num">免費</div><div class="meta-lbl">無需登入</div></div>
+    <div class="intro-meta" role="list" aria-label="問卷資訊">
+      <div class="meta-box" role="listitem"><div class="meta-num">7</div><div class="meta-lbl">道題目</div></div>
+      <div class="meta-box" role="listitem"><div class="meta-num">3</div><div class="meta-lbl">分鐘完成</div></div>
+      <div class="meta-box" role="listitem"><div class="meta-num">免費</div><div class="meta-lbl">無需登入</div></div>
     </div>
-    <div class="notice-box">
-      <span class="notice-icon">ℹ</span>
+    <div class="notice-box" role="note">
+      <span class="notice-icon" aria-hidden="true">ℹ</span>
       <span>本問卷僅供初步篩檢參考，不能取代醫師診斷。若分數達陽性標準或有疑慮，請至醫療院所就診。</span>
     </div>`;
 }
 
-function renderGender() {
+function renderProfile() {
   return `
-    <div class="section-tag">基本資料</div>
+    <div class="section-tag" aria-hidden="true">基本資料</div>
     <div class="q-text">您的性別是？</div>
     <div class="q-hint">小腿圍的正常標準因性別不同，請先選擇。</div>
-    <div class="gender-grid">
-      <div class="gender-card${gender==='male'?' sel':''}" onclick="setGender('male')">
-        <div class="g-icon">♂</div>
+    <div class="gender-grid" role="radiogroup" aria-label="選擇性別">
+      <div class="gender-card${gender==='male'?' sel':''}"
+        onclick="setGender('male')"
+        onkeydown="if(event.key==='Enter'||event.key===' ')setGender('male')"
+        role="radio"
+        aria-checked="${gender==='male'}"
+        tabindex="0"
+        aria-label="男性">
+        <div class="g-icon" aria-hidden="true">♂</div>
         <div class="g-label">男性</div>
       </div>
-      <div class="gender-card${gender==='female'?' sel':''}" onclick="setGender('female')">
-        <div class="g-icon">♀</div>
+      <div class="gender-card${gender==='female'?' sel':''}"
+        onclick="setGender('female')"
+        onkeydown="if(event.key==='Enter'||event.key===' ')setGender('female')"
+        role="radio"
+        aria-checked="${gender==='female'}"
+        tabindex="0"
+        aria-label="女性">
+        <div class="g-icon" aria-hidden="true">♀</div>
         <div class="g-label">女性</div>
+      </div>
+    </div>
+
+    <div class="age-section">
+      <label class="age-label" id="age-label">您的年齡範圍？</label>
+      <span class="age-hint" id="age-hint">年齡有助於判斷肌少症風險高低。</span>
+      <div class="age-grid" role="radiogroup" aria-labelledby="age-label" aria-describedby="age-hint">
+        ${AGE_GROUPS.map(a => `
+          <button class="age-btn${ageGroup===a?' sel':''}"
+            onclick="setAge('${a}')"
+            role="radio"
+            aria-checked="${ageGroup===a}"
+            aria-label="${a}">
+            ${a}
+          </button>`).join('')}
       </div>
     </div>`;
 }
 
 function setGender(g) { gender = g; render(); }
+function setAge(a) { ageGroup = a; render(); }
 
 function renderQ(s) {
   const sel = ans[s.id];
   return `
-    <div class="section-tag">問題 ${s.num} / ${totalQ()}</div>
-    <div class="q-text">${s.text}</div>
-    <div class="q-hint">${s.hint}</div>
-    <div class="opt-list">
+    <div class="section-tag" aria-hidden="true">問題 ${s.num} / ${totalQ()}</div>
+    <div class="q-text" id="q-title-${s.id}">${s.text}</div>
+    <div class="q-hint" id="q-hint-${s.id}">${s.hint}</div>
+    <div class="opt-list" role="radiogroup" aria-labelledby="q-title-${s.id}" aria-describedby="q-hint-${s.id}">
       ${s.opts.map((o, i) => `
-        <div class="opt${sel===i?' sel':''}" onclick="pick('${s.id}',${i})">
-          <div class="opt-radio"><div class="opt-dot"></div></div>
+        <div class="opt${sel===i?' sel':''}"
+          onclick="pick('${s.id}',${i})"
+          onkeydown="if(event.key==='Enter'||event.key===' ')pick('${s.id}',${i})"
+          role="radio"
+          aria-checked="${sel===i}"
+          tabindex="${sel===i||(!sel&&i===0)?'0':'-1'}"
+          aria-label="${o}，${i===0?'0分':i+'分'}">
+          <div class="opt-radio" aria-hidden="true"><div class="opt-dot"></div></div>
           <div class="opt-body">
             <div class="opt-main">${o}</div>
-            <div class="opt-score">${i === 0 ? '0 分' : i + ' 分'}</div>
+            <div class="opt-score" aria-hidden="true">${i === 0 ? '0 分' : i + ' 分'}</div>
           </div>
         </div>`).join('')}
     </div>`;
@@ -861,22 +1074,25 @@ function pick(id, i) { ans[id] = i; render(); }
 function renderCalf() {
   const cutoff = gender === 'male' ? 34 : 33;
   return `
-    <div class="section-tag">SARC-CalF 加測</div>
+    <div class="section-tag" aria-hidden="true">SARC-CalF 加測</div>
     <div class="q-text">量測您的小腿圍</div>
     <div class="q-hint">這個步驟可以讓篩檢更準確。若無法量測可跳過，直接查看結果。</div>
-    <div class="calf-guide">
-      <div class="calf-guide-icon">📏</div>
+
+    <div class="calf-guide" role="note">
+      <div class="calf-guide-icon" aria-hidden="true">📏</div>
       <div class="calf-guide-text">
         <strong>怎麼量？</strong><br>
-        坐在椅子上，膝蓋彎曲 90°，用軟尺繞小腿最粗的地方量一圈，記下公分數。
+        坐在椅子上，膝蓋彎曲 90°，用軟尺繞小腿<strong>最粗</strong>的地方量一圈，記下公分數。
       </div>
     </div>
     <div class="num-field">
       <input class="num-input" type="number" inputmode="decimal" id="calfInput"
-        placeholder="例如 34" min="20" max="60" step="0.1" value="${calfVal}">
-      <span class="num-unit">公分</span>
+        placeholder="例如 34" min="20" max="60" step="0.1" value="${calfVal}"
+        aria-label="小腿圍（公分）"
+        aria-describedby="calfTag">
+      <span class="num-unit" aria-hidden="true">公分</span>
     </div>
-    <div id="calfTag"></div>
+    <div id="calfTag" aria-live="polite"></div>
     <div class="skip-note">若無法量測，可直接點「查看結果」</div>`;
 }
 
@@ -887,9 +1103,9 @@ function updateCalfTag() {
   const cutoff = gender === 'male' ? 34 : 33;
   if (isNaN(v) || v <= 0) { tag.innerHTML = ''; return; }
   if (v < cutoff) {
-    tag.innerHTML = `<div class="calf-tag low">▲ 低於標準（≥${cutoff} 公分）—— 加計 10 分</div>`;
+    tag.innerHTML = `<div class="calf-tag low" role="status">▲ 低於標準（≥${cutoff} 公分）—— 加計 10 分</div>`;
   } else {
-    tag.innerHTML = `<div class="calf-tag ok">✓ 正常範圍（≥${cutoff} 公分）</div>`;
+    tag.innerHTML = `<div class="calf-tag ok" role="status">✓ 正常範圍（≥${cutoff} 公分）</div>`;
   }
 }
 
@@ -908,9 +1124,14 @@ function getRisk(sarcf, total, hasC) {
   return sarcf >= 4 ? 'high' : sarcf >= 2 ? 'mid' : 'low';
 }
 
+function exportPDF() {
+  window.print();
+}
+
 function showResult() {
   const { sarcf, calfPts, total, hasC, calf, cutoff } = calcScores();
   const risk = getRisk(sarcf, total, hasC);
+  const today = new Date().toLocaleDateString('zh-Hant-TW', { year:'numeric', month:'long', day:'numeric' });
 
   const cfg = {
     low: {
@@ -945,71 +1166,100 @@ function showResult() {
     { n: '站起來', k: 'chair' }, { n: '爬樓梯', k: 'stairs' }, { n: '跌倒', k: 'falls' }
   ];
 
+  const riskLabel = risk === 'low' ? '低風險' : risk === 'mid' ? '中風險' : '高風險';
+
   const app = document.getElementById('app');
   app.innerHTML = `
-    <div class="header">
+    <div class="header" role="banner">
       <div class="header-top">
         <div class="app-title">肌少症自我篩檢</div>
         <div class="step-badge">篩檢結果</div>
       </div>
-      <div class="progress-track">
+      <div class="progress-track" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="填寫完成">
         <div class="progress-fill" style="width:100%"></div>
       </div>
     </div>
-    <div class="content">
-      <div class="result-hero ${c.cls}">
-        <div class="res-icon">${c.icon}</div>
-        <div class="res-title">${c.title}</div>
-        <div class="res-body">${c.body}</div>
+    <div class="content" role="main">
+
+      <!-- Print-only header -->
+      <div class="print-header">
+        <div>
+          <strong style="font-size:16px;color:var(--teal-dk)">肌少症自我篩檢結果</strong><br>
+          <span style="font-size:12px;color:var(--text-3)">${ageGroup ? ageGroup + '・' : ''}${gender === 'male' ? '男性' : '女性'}</span>
+        </div>
+        <div class="print-date">${today}</div>
       </div>
 
-      <div class="score-row">
-        <div class="score-box">
+      <div class="result-hero ${c.cls}" role="region" aria-label="篩檢結果：${riskLabel}">
+        <div class="res-icon" aria-hidden="true">${c.icon}</div>
+        <div class="res-title">${c.title}</div>
+        <div class="res-body">${c.body}</div>
+        ${ageGroup ? `<div style="margin-top:10px;font-size:12px;opacity:0.75">年齡：${ageGroup}</div>` : ''}
+      </div>
+
+      <div class="score-row" role="list" aria-label="分數概覽">
+        <div class="score-box" role="listitem">
           <div class="score-lbl">SARC-F</div>
-          <div class="score-num ${sc}">${sarcf}<sup> /10</sup></div>
+          <div class="score-num ${sc}" aria-label="SARC-F 分數 ${sarcf} 分（滿分10分）">${sarcf}<sup> /10</sup></div>
           <div class="score-cut">陽性 ≥ 4 分</div>
         </div>
-        <div class="score-box">
+        <div class="score-box" role="listitem">
           <div class="score-lbl">SARC-CalF</div>
-          <div class="score-num ${hasC ? sc : ''}">${hasC ? total + '<sup> /20</sup>' : '—'}</div>
+          <div class="score-num ${hasC ? sc : ''}" aria-label="${hasC ? 'SARC-CalF 分數 '+total+' 分（滿分20分）' : '未量測小腿圍'}">${hasC ? total + '<sup> /20</sup>' : '—'}</div>
           <div class="score-cut">${hasC ? '陽性 ≥ 11 分' : '未量測小腿圍'}</div>
         </div>
       </div>
 
-      <div class="bar-section">
+      <div class="bar-section" aria-label="${hasC ? 'SARC-CalF' : 'SARC-F'} 分數視覺化">
         <div class="bar-header">
           <span>${hasC ? 'SARC-CalF' : 'SARC-F'} 分數</span>
-          <span style="color:${barColor};font-weight:500">${dispS} 分</span>
+          <span style="color:${barColor};font-weight:500" aria-label="${dispS} 分">${dispS} 分</span>
         </div>
-        <div class="bar-track">
+        <div class="bar-track" role="presentation">
           <div class="bar-fill" style="width:${barW}%;background:${barColor}"></div>
         </div>
-        <div class="bar-footer"><span>0</span><span>滿分 ${maxS}</span></div>
+        <div class="bar-footer" aria-hidden="true"><span>0</span><span>滿分 ${maxS}</span></div>
       </div>
 
-      <div class="tips-card">
-        <div class="card-title"><div class="card-title-dot"></div>建議行動</div>
-        ${c.tips.map(t => `<div class="tip-item"><div class="tip-marker"></div><div class="tip-text">${t}</div></div>`).join('')}
+      <div class="tips-card" role="region" aria-label="建議行動">
+        <div class="card-title"><div class="card-title-dot" aria-hidden="true"></div>建議行動</div>
+        ${c.tips.map(t => `<div class="tip-item"><div class="tip-marker" aria-hidden="true"></div><div class="tip-text">${t}</div></div>`).join('')}
       </div>
 
-      <div class="detail-card">
-        <div class="card-title"><div class="card-title-dot"></div>分項得分明細</div>
+      <div class="detail-card" role="region" aria-label="分項得分明細">
+        <div class="card-title"><div class="card-title-dot" aria-hidden="true"></div>分項得分明細</div>
         ${qs.map(q => {
           const pts = ans[q.k] || 0;
           const col = pts === 0 ? 'col-ok' : pts === 1 ? 'col-warn' : 'col-bad';
-          return `<div class="detail-row"><span class="detail-name">${q.n}</span><span class="detail-pts ${col}">${pts} 分</span></div>`;
+          return `<div class="detail-row"><span class="detail-name">${q.n}</span><span class="detail-pts ${col}" aria-label="${q.n} ${pts}分">${pts} 分</span></div>`;
         }).join('')}
-        ${hasC ? `<div class="detail-row"><span class="detail-name">小腿圍（${calf.toFixed(1)} 公分）</span><span class="detail-pts ${calfPts ? 'col-bad' : 'col-ok'}">${calfPts ? '+10 分' : '0 分'}</span></div>` : ''}
+        ${hasC ? `<div class="detail-row"><span class="detail-name">小腿圍（${calf.toFixed(1)} 公分）</span><span class="detail-pts ${calfPts ? 'col-bad' : 'col-ok'}" aria-label="小腿圍加分 ${calfPts}分">${calfPts ? '+10 分' : '0 分'}</span></div>` : ''}
       </div>
 
-      <button class="btn-reset" onclick="resetAll()">↺ 重新填寫</button>
-      <div class="disclaimer">本問卷結果僅供參考，不作為醫療診斷依據。<br>若分數達陽性或有任何疑慮，請儘速至醫療院所就診，由醫師進行完整評估。</div>
+      <!-- Clinic link -->
+      <a class="clinic-card" href="https://www.smartcare.com.tw" target="_blank" rel="noopener noreferrer"
+        aria-label="前往實康復健科診所官網 www.smartcare.com.tw（另開新視窗）">
+        <div class="clinic-icon" aria-hidden="true">🏥</div>
+        <div class="clinic-info">
+          <div class="clinic-name">實康復健科診所</div>
+          <div class="clinic-url">www.smartcare.com.tw</div>
+        </div>
+        <div class="clinic-arrow" aria-hidden="true">→</div>
+      </a>
+
+      <!-- PDF export -->
+      <button class="btn-pdf" onclick="exportPDF()" aria-label="匯出篩檢結果為 PDF">
+        <span aria-hidden="true">⬇</span> 匯出結果為 PDF
+      </button>
+
+      <button class="btn-reset" onclick="resetAll()" aria-label="重新填寫問卷">↺ 重新填寫</button>
+      <div class="disclaimer" role="note">本問卷結果僅供參考，不作為醫療診斷依據。<br>若分數達陽性或有任何疑慮，請儘速至醫療院所就診，由醫師進行完整評估。</div>
     </div>`;
 }
 
 function prev() { if (cur > 0) { cur--; render(); } }
 function next() { if (cur < STEPS.length - 1) { cur++; render(); } }
-function resetAll() { cur = 0; ans = {}; gender = null; calfVal = ''; render(); }
+function resetAll() { cur = 0; ans = {}; gender = null; ageGroup = null; calfVal = ''; render(); }
 
 render();
 </script>
